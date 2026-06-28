@@ -1,0 +1,8 @@
+<label for="">desafinacion</label>
+<input type="number" [value]="desafinacion()" #desafinacionInput (input)="desafinacion.set(+desafinacionInput.value)">
+<div (click)="activo.set(!activo())">{{activo() ? 'activo' : "inactivo"}}</div>
+<select name="" id="" #tipoOpt (input)="tipo.set(tipoOpt.value)">
+    @for (tipo of ['sine', 'square', 'sawtooth', 'triangle']; track $index) {
+        <option [value]="tipo">{{tipo}}</option>
+    }
+</select>

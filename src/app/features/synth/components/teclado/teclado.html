@@ -1,0 +1,6 @@
+<div class="flex felx-row">
+    @for (item of [].constructor(12); track $index) {
+        <app-tecla [midi]="60 + $index"/>
+    }
+</div>
+
