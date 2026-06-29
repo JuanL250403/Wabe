@@ -8,6 +8,8 @@ export class OsciladorComponentBase {
   desafinacion = signal<number>(0);
   tipo = signal<string>('sine');
   activo = signal<boolean>(true);
+  paneo = signal<number>(0)
+  ganancia = signal<number>(1)
 
   constructor() {
     effect(() => {
@@ -20,6 +22,14 @@ export class OsciladorComponentBase {
 
     effect(() => {
       this.oscilador.seTipo(this.tipo())
+    })
+
+    effect(() => {
+      this.oscilador.setPaneo(this.paneo())
+    })
+
+    effect(() => {
+      this.oscilador.setGanancia(this.ganancia())
     })
   }
 

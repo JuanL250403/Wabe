@@ -6,6 +6,8 @@ import { EnvelopeService } from './envelope';
 export class OscliadorBaseService {
   protected envelope = inject(EnvelopeService);
   protected audioCtx = inject(AudioRootService);
+  protected estereo: StereoPannerNode;
+  protected ganancia: GainNode
 
   protected tipo: OscillatorType = 'sine';
   private desafinacion: number = 0;
@@ -14,6 +16,8 @@ export class OscliadorBaseService {
 
   constructor() {
     this.oscilador = this.crearOscilador();
+    this.ganancia = new GainNode(this.audioCtx.getAudioCtx())
+    this.estereo = new StereoPannerNode(this.audioCtx.getAudioCtx());
   }
 
   iniciar(frecuencia: number) {
@@ -40,8 +44,16 @@ export class OscliadorBaseService {
     this.activo = activo;
   }
 
-  seTipo(tipo: string){
-    this.tipo = tipo as OscillatorType
+  seTipo(tipo: string) {
+    this.tipo = tipo as OscillatorType;
+  }
+
+  setPaneo(lado: number){
+    this.estereo.pan.setValueAtTime(lado, this.audioCtx.getCurrentTime());
+  }
+
+  setGanancia(ganancia: number) {
+    this.ganancia.gain.setValueAtTime(ganancia, this.audioCtx.getCurrentTime())
   }
 
   protected reconstruirOscilador(frecuencia: number) {
@@ -50,7 +62,9 @@ export class OscliadorBaseService {
   }
 
   protected conectaroscilador() {
-    this.oscilador.connect(this.envelope.getEnvelope());
+    this.estereo.connect(this.envelope.getEnvelope())
+    this.ganancia.connect(this.estereo)
+    this.oscilador.connect(this.ganancia);
   }
 
   protected crearOscilador(frecuencia: number = 0) {
