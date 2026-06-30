@@ -18,16 +18,19 @@ export class AudioEjecucion {
 
   iniciar(midi: number) {
     const frecuencia = 440 * 2 ** ((midi - 69) / 12);
-
+    
     this.oscilador1.iniciar(frecuencia);
     this.oscilador2.iniciar(frecuencia);
     this.oscilador3.iniciar(frecuencia);
+    this.envelope.iniciar()
   }
 
-  detener() {
-    this.envelope.reiniciar();
-    this.oscilador1.detener();
-    this.oscilador2.detener();
-    this.oscilador3.detener();
+  detener(midi: number) {
+    const frecuencia = 440 * 2 ** ((midi - 69) / 12);
+
+    this.oscilador1.detener(frecuencia);
+    this.oscilador2.detener(frecuencia);
+    this.oscilador3.detener(frecuencia);
+    this.envelope.detener();
   }
 }

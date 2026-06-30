@@ -1,1 +1,16 @@
-<p>envelope works!</p>
+<div class="flex flex-row">
+    <div class="flex flex-col">
+        ataque
+        <input type="range" max="1" min="0.01" [value]="ataque()" step="0.01" #ataqueInput (input)="ataque.set(+ataqueInput.value)">
+        velocidad
+        <input type="range" max="1" min="0.01" [value]="velocidadAtaque()" step="0.01" #velocidadAtaqueInput (input)="velocidadAtaque.set(+velocidadAtaqueInput.value)">
+    </div>
+    <div class="flex flex-col">
+        inicio
+        <input type="range" max="1" min="0" [value]="inicioSostenido()" step="0.1" #inicioSostenInput (input)="inicioSostenido.set(+inicioSostenInput.value)">
+        fin
+        <input type="range" max="1" min="0" [value]="finSostenido()" step="0.1" #finSostenInput (input)="finSostenido.set(+finSostenInput.value)">
+        velocidad
+        <input type="range" max="4" min="0" [value]="velocidadSostenido()" step="0.1" #velocidadSostenInput (input)="velocidadSostenido.set(+velocidadSostenInput.value)">
+    </div>
+</div>  

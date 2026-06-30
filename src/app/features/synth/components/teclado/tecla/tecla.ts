@@ -14,10 +14,10 @@ export class Tecla {
   audio = inject(AudioEjecucion)
 
   play(){
-    this.audio.iniciar(this.midi())
+    this.audio.iniciar(this.midi() + 12 * 4)
   }
 
   stop(){
-    this.audio.detener()
+    this.audio.detener(this.midi() + 12 * 4)
   }
 }

@@ -5,8 +5,8 @@
         (input)="desafinacion.set(+desafinacionInput.value)">
     <div (click)="activo.set(!activo())">{{activo() ? 'activo' : "inactivo"}}</div>
 
-    <input type="range" max="1" min="-1" step="0.1" #paneoInput (input)="paneo.set(+paneoInput.value)">
-    <input type="range" max="2" min="0" step="0.1" #gananciaInput (input)="ganancia.set(+gananciaInput.value)">
+    <input type="range" max="1" min="-1" step="0.1" [value]="paneo()" #paneoInput (input)="paneo.set(+paneoInput.value)">
+    <input type="range" max="2" min="0" step="0.1" [value]="ganancia()" #gananciaInput (input)="ganancia.set(+gananciaInput.value)">
 
     <select name="" id="" #tipoOpt (input)="tipo.set(tipoOpt.value)">
         @for (tipo of ['sine', 'square', 'sawtooth', 'triangle']; track $index) {

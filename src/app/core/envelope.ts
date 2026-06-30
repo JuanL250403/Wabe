@@ -8,9 +8,13 @@ export class EnvelopeService {
   private audioCtx = inject(AudioRootService);
   private envelope: GainNode;
 
-  private ataque: number = 1;
-  private sostenido: number = 0;
-  private caida: number = 0;
+  private ataque: number = 0;
+  private velocidadAtaque = 0;
+
+  private inicioSostenido: number = 1;
+  private finSostenido: number = 1;
+  private velocidadSostenido: number = 1;
+  private caida: number = 1;
 
   constructor() {
     this.envelope = new GainNode(this.audioCtx.getAudioCtx());
@@ -21,8 +25,44 @@ export class EnvelopeService {
     return this.envelope;
   }
 
-  reiniciar() {
-    this.envelope.gain.setValueAtTime(1, this.audioCtx.getCurrentTime());
+  setAtaque(ataque: number) {
+    this.ataque = ataque;
   }
 
+  setVelocidadAtaque(velocidadAtaque: number) {
+    this.velocidadAtaque = velocidadAtaque;
+  }
+
+  setInicioSostenido(inicioSostenido: number) {
+    this.inicioSostenido = inicioSostenido;
+  }
+
+  setFinSostenido(finSostenido: number) {
+    this.finSostenido = finSostenido;
+  }
+
+  setVelocidadSostenido(velocidadSostenido: number) {
+    this.velocidadSostenido = velocidadSostenido;
+  }
+
+  iniciar() {
+    //ataque
+    this.envelope.gain.setValueCurveAtTime(
+      [0, this.inicioSostenido],
+      this.audioCtx.getCurrentTime(),
+      this.velocidadAtaque,
+    );
+    //sostenido
+    this.envelope.gain.setValueCurveAtTime(
+      [this.inicioSostenido, this.finSostenido],
+      this.audioCtx.getCurrentTime() + this.velocidadAtaque,
+      this.velocidadSostenido,
+    );
+  }
+
+  detener() {
+    this.envelope.gain.cancelAndHoldAtTime(this.audioCtx.getCurrentTime());
+
+    this.envelope.gain.value = 1;
+  }
 }

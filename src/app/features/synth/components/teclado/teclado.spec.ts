@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { bindings } from '../../../../bindings';
 import { Teclado } from './teclado';
 
 describe('Teclado', () => {

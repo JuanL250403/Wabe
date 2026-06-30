@@ -7,16 +7,15 @@ export class OscliadorBaseService {
   protected envelope = inject(EnvelopeService);
   protected audioCtx = inject(AudioRootService);
   protected estereo: StereoPannerNode;
-  protected ganancia: GainNode
+  protected ganancia: GainNode;
 
   protected tipo: OscillatorType = 'sine';
   private desafinacion: number = 0;
-  protected oscilador: OscillatorNode;
+  protected oscilador: Array<OscillatorNode> = [];
   protected activo: boolean = true;
 
   constructor() {
-    this.oscilador = this.crearOscilador();
-    this.ganancia = new GainNode(this.audioCtx.getAudioCtx())
+    this.ganancia = new GainNode(this.audioCtx.getAudioCtx());
     this.estereo = new StereoPannerNode(this.audioCtx.getAudioCtx());
   }
 
@@ -26,14 +25,26 @@ export class OscliadorBaseService {
     }
 
     this.reconstruirOscilador(frecuencia);
-    this.oscilador.start();
   }
 
-  detener() {
+  detener(frecuencia: number) {
     if (!this.activo) {
       return;
     }
-    this.oscilador.stop();
+
+    this.oscilador.forEach((o) => {
+      if(Math.round(o.frequency.value) == Math.round(frecuencia)) {
+        o.stop();
+        o.disconnect()
+        o.onended = () => {
+          console.log(o.frequency.value);
+        };
+      }
+    });
+    const nuevosOsc = this.oscilador.filter(o => Math.round(o.frequency.value) != Math.round(frecuencia))
+    this.oscilador = nuevosOsc
+    console.log(this.oscilador);
+
   }
 
   setDesafinacion(desafinacion: number) {
@@ -48,23 +59,26 @@ export class OscliadorBaseService {
     this.tipo = tipo as OscillatorType;
   }
 
-  setPaneo(lado: number){
+  setPaneo(lado: number) {
     this.estereo.pan.setValueAtTime(lado, this.audioCtx.getCurrentTime());
   }
 
   setGanancia(ganancia: number) {
-    this.ganancia.gain.setValueAtTime(ganancia, this.audioCtx.getCurrentTime())
+    this.ganancia.gain.setValueAtTime(ganancia, this.audioCtx.getCurrentTime());
   }
 
   protected reconstruirOscilador(frecuencia: number) {
-    this.oscilador = this.crearOscilador(frecuencia);
-    this.conectaroscilador();
+    const oscilador = this.crearOscilador(frecuencia);
+    const oscConect = this.conectaroscilador(oscilador);
+    oscConect.start();
+    this.oscilador.push(oscConect);
   }
 
-  protected conectaroscilador() {
-    this.estereo.connect(this.envelope.getEnvelope())
-    this.ganancia.connect(this.estereo)
-    this.oscilador.connect(this.ganancia);
+  protected conectaroscilador(oscilador: OscillatorNode) {
+    this.estereo.connect(this.envelope.getEnvelope());
+    this.ganancia.connect(this.estereo);
+    oscilador.connect(this.ganancia);
+    return oscilador;
   }
 
   protected crearOscilador(frecuencia: number = 0) {
