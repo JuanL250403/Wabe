@@ -16,7 +16,9 @@ export class OscliadorBaseService {
 
   constructor() {
     this.ganancia = new GainNode(this.audioCtx.getAudioCtx());
+    this.ganancia.connect(this.audioCtx.getDestination())
     this.estereo = new StereoPannerNode(this.audioCtx.getAudioCtx());
+    this.estereo.connect(this.ganancia)
   }
 
   iniciar(frecuencia: number) {
@@ -36,14 +38,10 @@ export class OscliadorBaseService {
       if(Math.round(o.frequency.value) == Math.round(frecuencia)) {
         o.stop();
         o.disconnect()
-        o.onended = () => {
-          console.log(o.frequency.value);
-        };
       }
     });
     const nuevosOsc = this.oscilador.filter(o => Math.round(o.frequency.value) != Math.round(frecuencia))
-    this.oscilador = nuevosOsc
-    console.log(this.oscilador);
+    this.oscilador = nuevosOsc  
 
   }
 
@@ -75,9 +73,11 @@ export class OscliadorBaseService {
   }
 
   protected conectaroscilador(oscilador: OscillatorNode) {
-    this.estereo.connect(this.envelope.getEnvelope());
-    this.ganancia.connect(this.estereo);
-    oscilador.connect(this.ganancia);
+    const envelope = this.envelope.iniciar()
+
+    envelope.connect(this.estereo)
+    oscilador.connect(envelope)
+
     return oscilador;
   }
 

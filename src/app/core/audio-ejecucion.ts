@@ -16,13 +16,18 @@ export class AudioEjecucion {
 
   envelope = inject(EnvelopeService);
 
+  private presionado: boolean = false
+
+  setPresionado(presionado: boolean){
+    this.presionado = presionado
+  }
+
   iniciar(midi: number) {
     const frecuencia = 440 * 2 ** ((midi - 69) / 12);
-    
+
     this.oscilador1.iniciar(frecuencia);
     this.oscilador2.iniciar(frecuencia);
     this.oscilador3.iniciar(frecuencia);
-    this.envelope.iniciar()
   }
 
   detener(midi: number) {
@@ -31,6 +36,6 @@ export class AudioEjecucion {
     this.oscilador1.detener(frecuencia);
     this.oscilador2.detener(frecuencia);
     this.oscilador3.detener(frecuencia);
-    this.envelope.detener();
+    //if(!this.presionado) this.envelope.detener();
   }
 }

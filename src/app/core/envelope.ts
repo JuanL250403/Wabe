@@ -45,24 +45,27 @@ export class EnvelopeService {
     this.velocidadSostenido = velocidadSostenido;
   }
 
-  iniciar() {
+  iniciar(): GainNode {
+    const e = new GainNode(this.audioCtx.getAudioCtx())
+
     //ataque
-    this.envelope.gain.setValueCurveAtTime(
+    e.gain.setValueCurveAtTime(
       [0, this.inicioSostenido],
       this.audioCtx.getCurrentTime(),
       this.velocidadAtaque,
-    );
+    ); 
+    
     //sostenido
-    this.envelope.gain.setValueCurveAtTime(
+    e.gain.setValueCurveAtTime(
       [this.inicioSostenido, this.finSostenido],
       this.audioCtx.getCurrentTime() + this.velocidadAtaque,
       this.velocidadSostenido,
     );
+
+    return e
   }
 
   detener() {
     this.envelope.gain.cancelAndHoldAtTime(this.audioCtx.getCurrentTime());
-
-    this.envelope.gain.value = 1;
   }
 }

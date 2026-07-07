@@ -1,14 +1,17 @@
 export const bindings = [
-  { tecla: { letra: 'a', midi: 0 } },
-  { tecla: { letra: 'w', midi: 1 } },
-  { tecla: { letra: 'e', midi: 2 } },
-  { tecla: { letra: 'd', midi: 3 } },
-  { tecla: { letra: 'f', midi: 4 } },
-  { tecla: { letra: 'g', midi: 5 } },
-  { tecla: { letra: 'y', midi: 6 } },
-  { tecla: { letra: 'h', midi: 7 } },
-  { tecla: { letra: 'u', midi: 8 } },
-  { tecla: { letra: 'j', midi: 9 } },
-  { tecla: { letra: 'i', midi: 10 } },
-  { tecla: { letra: 'k', midi: 11 } },
+  // Blancas
+  { tecla: { letra: 'a', midi: 0 } },   // C
+  { tecla: { letra: 's', midi: 2 } },   // D
+  { tecla: { letra: 'd', midi: 4 } },   // E
+  { tecla: { letra: 'f', midi: 5 } },   // F
+  { tecla: { letra: 'g', midi: 7 } },   // G
+  { tecla: { letra: 'h', midi: 9 } },   // A
+  { tecla: { letra: 'j', midi: 11 } },  // B
+
+  // Negras
+  { tecla: { letra: 'w', midi: 1 } },   // C#
+  { tecla: { letra: 'e', midi: 3 } },   // D#
+  { tecla: { letra: 't', midi: 6 } },   // F#
+  { tecla: { letra: 'y', midi: 8 } },   // G#
+  { tecla: { letra: 'u', midi: 10 } },  // A#
 ];
